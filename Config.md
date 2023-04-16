@@ -34,12 +34,14 @@ Example:
 ## `logit_bias` [`json object`]
 For setting the logit bias, can be used to promote or ban specific tokens. [Click me for the explanation.](https://platform.openai.com/docs/api-reference/chat/create#chat/create-logit_bias) \
 Example: \
-`12345` and `54321` are the token IDs, and `78.9` and `-78.9` are the bias values. \
-Token IDs need to be `>= 0 && <= 4294967295`, bias values need to be `>= -100 && <= 100`.
+`Hi`, `Hello` and `Hey` are the texts to change the appear probability, `5.67`, `-5.67` and `-100` are the bias values. \
+In this example, `Hi` has a higher chance to appear, `Hello` has a lower chance to appear, and `Hey` won't appear at all. \
+Bias values need to be `>= -100 && <= 100`.
 ```json
 "logit_bias": {
-  "12345": 78.9,
-  "54321": -78.9
+  "Hi": 5.67,
+  "Hello": -5.67,
+  "Hey": -100
 }
 ```
 ## `max_display_length` [`unsigned integer`]

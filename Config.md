@@ -1,7 +1,7 @@
 # Overview
 `config.json` is the config file, currently you can't modify the config inside the program, you have to modify the file directly.
 # General Elements
-You can modify these elements' values to change the config, but don't modify the Elements' names. \
+You can modify these elements' values to change the config, but don't modify the elements' names. \
 Below elements' info follow this format and are placed in alphabetically ascending order: \
 `element_name` [`element type 1` | `element type 2`]
 ## `api_key` [`string` | `array of string` | `null`]

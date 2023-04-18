@@ -25,7 +25,8 @@ Follow these steps to start using this program:
    - To use the default initial prompt, press `Enter`.
    - To use a custom initial prompt or saved chat history, type the filename(e.g. `bot` for a file named `bot.txt` for initial prompt or `bot.json` for saved chat history) and press `Enter`.
 8. You are now ready to chat! Type in your questions and press `Enter`. The language model will respond.
-9. If you want to modify the config, check this wiki page: [Config](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Config).
+9. You have the option to enhance your experience by adding personalized .txt files to the `initial` folder. By doing this, you can create custom initial prompts that you can choose to load each time you start the program, giving it your unique touch. In addition to the `Default.txt` file that's already present, personalized initial prompts act like header messages for each new interaction. These prompts are sent to the language model every time you enter an input, regardless of its context. This feature allows for greater customization and control over the overall tone and style of your interactions with the language model.
+10. If you want to modify the config, check this wiki page: [Config](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Config).
 # Commands
 When in the chatting area, you can use the following commands:
 - `/stop`: This command will prompt you to save your chat history before exiting the program. To skip saving, press `Enter`. To save, enter the desired filename(e.g. `bot` for `bot.json`) and press `Enter`. Your chat history will be saved in the `saved` folder. **Note: Any unsaved changes will be discarded when the program is closed without saving!**

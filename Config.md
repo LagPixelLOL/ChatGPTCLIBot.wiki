@@ -20,7 +20,7 @@ Examples:
 "api_key": null
 ```
 ## `debug_reference` [`boolean`]
-For setting weather to show the constructed initial prompt or not, set it to `true` to see how this program handles embeddings internally. \
+For setting whether to show the constructed initial prompt or not, set it to `true` to see how this program handles embeddings internally. \
 Example:
 ```json
 "debug_reference": false
@@ -80,8 +80,16 @@ Example:
 ```json
 "presence_penalty": 0.6
 ```
+## `search_response` [`boolean`]
+For setting whether to generate&search response embeddings as well or only search for input embeddings. \
+Generating response embeddings **won't** take additional time because I batched it up with the input embeddings generation request. \
+On the other hand, searching for both input and response embeddings will take double the time, and the saved chat history will be double the size too, but it won't be noticeable. \
+Example:
+```json
+"search_response": true
+```
 ## `space_between_exchanges` [`boolean`]
-For setting weather to add new lines between exchanges or not. \
+For setting whether to add new lines between exchanges or not. \
 Example:
 ```json
 "space_between_exchanges": false

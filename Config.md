@@ -80,6 +80,31 @@ Example:
 ```json
 "presence_penalty": 0.6
 ```
+## `space_between_exchanges` [`boolean`]
+For setting weather to add new lines between exchanges or not. \
+Example:
+```json
+"space_between_exchanges": false
+```
+```ruby
+Me: hi
+You: Hello! How may I assist you today?
+Me: say 4 words
+You: Sure! "Sunshine, adventure, happiness, love."
+Me: _
+```
+```json
+"space_between_exchanges": true
+```
+```ruby
+Me: hi
+You: Hello! How may I assist you today?
+
+Me: say 4 words
+You: Sure! "Sunshine, adventure, happiness, love."
+
+Me: _
+```
 ## `temperature` [`float`]
 For setting the temperature parameter for the model, hgher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. \
 It's best to alter this or `top_p` but not both. \

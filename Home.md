@@ -1,5 +1,4 @@
-# Welcome to the ChatGPTCLIBot wiki!
-**Still WIP!**
-# Currently completed:
-1. [User Guide](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/User-Guide)
-2. [Config](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Config)
+# Table of Contents
+- [User Guide](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/User-Guide)
+- [Document Q&A](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Document-Q&A)
+- [Config](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Config)

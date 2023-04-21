@@ -1,5 +1,6 @@
 # Overview
-This project serves as a Proof of Concept(PoC) for utilizing embeddings to attain long-term memory and Q&A functionality. This wiki page guides you through the initial setup process, including configuring initial prompts, settings, and more. Additionally, it offers a concise explanation of the underlying mechanics of this program.
+This project serves as a Proof of Concept(PoC) for utilizing embeddings to attain long-term memory and Q&A functionality. This wiki page guides you through the initial setup process, including configuring initial prompts, settings, and more. Additionally, it offers a concise explanation of the underlying mechanics of this program. \
+If you want to know how to load large document files, please finish the current page first, then check [this page](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Document-Q&A).
 # Getting Started
 Follow these steps to start using this program:
 1. Download the compiled binary for your operating system(OS) from the [releases](https://github.com/LagPixelLOL/ChatGPTCLIBot/releases).
@@ -18,8 +19,8 @@ Follow these steps to start using this program:
      ./GPT3Bot
      ```
 5. The program will prompt you to enter your OpenAI API key. If you don't have an API key, you can generate one [here](https://platform.openai.com/account/api-keys). The program will automatically validate the API key. If it's invalid, enter a valid API key and try again.
-6. Next, the program will prompt you to choose to load the initial prompt or saved chat history. 
-   - To load the initial prompt, press `Enter`. 
+6. Next, the program will prompt you to choose to load the initial prompt or saved chat history.
+   - To load the initial prompt, press `Enter`.
    - To load the saved chat history, press `S` on your keyboard, then press `Enter`.
 7. You will then be prompted to enter the filename for the initial prompt or saved chat history.
    - To use the default initial prompt, press `Enter`.
@@ -33,5 +34,6 @@ When in the chatting area, you can use the following commands:
 - `/undo`: This command will remove your last input.
 - `/reset`: This command will reset your entire chat history. Use with caution!
 - `/tc`: This command allows you to check the token information for a piece of text. Type or paste the text after executing this command, then press `Enter` to see the token count, structure, and IDs.
+- `/dump`: This command allows you to dump the current chat history to a .txt file inside the `dump` folder.
 # How It Works
 This program leverages embeddings to achieve long-term memory. When you input a piece of text, the program obtains the embeddings from the OpenAI API using `text-embedding-ada-002` model. Embeddings are high-dimensional vector representations of text, and cosine similarity can be used to determine if two texts are similar even if they have different forms and structures. The program searches for both input embeddings and response embeddings in the chat history, if it finds similar ones, it means that there is some context to share with the current input, the program then injects these interactions into the initial prompt for the language model to reference.

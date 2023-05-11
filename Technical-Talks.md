@@ -1,3 +1,6 @@
+# Table of Contents
+- [Embeddings Overview](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Technical-Talks#embeddings-overview)
+- [Streaming Overview](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Technical-Talks#streaming-overview)
 # Embeddings Overview
 In this page, we will discuss embeddings, how to implement them in any programming language, and their weaknesses. 
 ## What Are Embeddings

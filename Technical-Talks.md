@@ -1,8 +1,10 @@
+# Overview
+In this page, we will talk about the technical details about OpenAI API, language models, embeddings, and other technical stuff.
 # Table of Contents
 - [Embeddings Overview](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Technical-Talks#embeddings-overview)
 - [Streaming Overview](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Technical-Talks#streaming-overview)
 # Embeddings Overview
-In this page, we will discuss embeddings, how to implement them in any programming language, and their weaknesses. 
+In this section, we will discuss embeddings, how to implement them in any programming language, and their weaknesses. 
 ## What Are Embeddings
 Embeddings are ordered lists of numbers, also known as vectors. They possess the power to capture complex relationships between elements, making them particularly useful for various applications. Take these two sentences as an example:
 
@@ -201,3 +203,52 @@ While embeddings are powerful, they have certain limitations. Below are some iss
 
 By being aware of these limitations, you can get better results and manage your expectations when using embeddings in your projects.
 # Streaming Overview
+In this section, we will discuss streaming from the OpenAI API, and how to implement it.
+## What Are Streams
+In the context of the OpenAI API, streams refer to server-sent events that provide dynamic, real-time updates. With streaming, responses are displayed one token at a time, as if someone were typing them out. This offers users an enhanced interactive experience due to several advantages over standard API responses:
+1. **Speed**: While the overall response time remains the same, streaming creates a perception of faster interaction, as users receive and read part of the response while the rest of it is being generated.
+2. **Control**: Streaming responses empower users to exercise more control over chatbot behavior. If the AI-generated reply starts to seem off-topic, repetitive, or goes into a loop, users can choose to cancel it midway. This feature not only helps users communicate more effectively with the chatbot, but also saves on API usage costs.
+3. **Natural Interaction**: As streaming responses mimic human-like typing, they make conversations with the chatbot feel more natural and engaging. This enhanced user experience can ultimately lead to better adoption of AI-driven chatbot solutions.
+
+By incorporating streaming responses into your OpenAI API-powered chatbot, you can offer users a more personalized and interactive communication experience.
+## How To Handle SSE Generally
+Server-Sent Events(SSE) is a technology that enables web servers to push updates or messages to a client in real-time. Unlike WebSockets, SSE utilizes a single HTTP connection to send updates only from the server to the client. This feature provides an efficient and straightforward way to deliver updates without the need for the client to continuously poll the server.
+### Example: Python
+Here's an example of handling SSE using Python with the `sseclient` library: \
+First, install the `sseclient` package:
+```bash
+pip install sseclient
+```
+Next, create a Python script to connect to the SSE endpoint:
+```python
+from sseclient import SSEClient
+
+url = 'https://api.example.com/events'
+sse = SSEClient(url)
+
+for event in sse.events():
+    print(f"Received event: {event.event} with data: {event.data}")
+```
+This script will connect to the `https://api.example.com/events` endpoint and print the received event with its data.
+### Example: Node.js
+Here's an example of handling SSE using Node.js with the `eventsource` library: \
+First, install the `eventsource` package:
+```bash
+npm install eventsource
+```
+Next, create a JavaScript file to connect to the SSE endpoint:
+```javascript
+const EventSource = require('eventsource');
+
+const url = 'https://api.example.com/events';
+const sse = new EventSource(url);
+
+sse.addEventListener('message', (event) => {
+    console.log(`Received event: ${event.type} with data: ${event.data}`);
+});
+```
+This script will connect to the `https://api.example.com/events` endpoint and print the received event with its data.
+
+With these examples, you can now effectively handle SSE in your applications using Python or Node.js. Remember to replace the example URL with your own server's SSE endpoint.
+## Streaming With OpenAI API
+[Still work in progress!]

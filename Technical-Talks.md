@@ -1,6 +1,6 @@
 # Overview
 In this page, we will discuss embeddings, how to implement them in any programming language, and their weaknesses. 
-# What Are Embeddings
+## What Are Embeddings
 Embeddings are ordered lists of numbers, also known as vectors. They possess the power to capture complex relationships between elements, making them particularly useful for various applications. Take these two sentences as an example:
 
 **Sentence 1**: `I am hungry.` \
@@ -9,7 +9,7 @@ Embeddings are ordered lists of numbers, also known as vectors. They possess the
 Both sentences convey a similar meaning, but how do we determine their similarity programmatically? This is where embeddings come to the rescue. By representing each sentence as an embedding, we can calculate their similarity through mathematical operations like [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity), which only depends on the angle between two vectors and not their magnitudes.
 
 A typical use case for cosine similarity is in [information retrieval](https://en.wikipedia.org/wiki/Information_retrieval) and [text mining](https://en.wikipedia.org/wiki/Text_mining). Each word is assigned a different coordinate, and a document is represented by the vector of the numbers of occurrences of each word in the document. This allows cosine similarity to be used as a measure for determining how similar two documents are in terms of subject matter, independent of document length.
-# How To Get Embeddings
+## How To Get Embeddings
 To obtain embeddings for texts, several methods are available. However, using an AI model like `text-embedding-ada-002` from OpenAI is recommended due to its accuracy. To use the OpenAI API to get embeddings, follow these steps:
 1. Get an API key from [OpenAI](https://platform.openai.com/account/api-keys).
 2. Make an HTTP `POST` request to `https://api.openai.com/v1/embeddings`.
@@ -71,7 +71,7 @@ Upon completing the `POST` request, the API will return a JSON object like the f
 Parse the `"embedding"` part and store the numbers in a list, such as `std::vector<float>` in C++, `ArrayList<Float>` in Java, or similar dynamic arrays in other languages. 
 
 For more information about the API endpoint, refer to the [API documentation](https://platform.openai.com/docs/api-reference/embeddings/create).
-# How To Calculate Similarity
+## How To Calculate Similarity
 To calculate similarity between two embeddings, you need to implement a function that takes two vectors(or lists) as arguments and returns the similarity as a float or a double. One common approach is using the cosine similarity method.
 
 **Here are example functions in C++, Python, and JavaScript**: \
@@ -136,7 +136,7 @@ function cosine_similarity(vec_a, vec_b) {
 
 The cosine similarity ranges from -1 to 1, with -1 meaning the vectors are diametrically opposed, 0 meaning they are orthogonal(not correlated), and 1 meaning they are perfectly aligned. \
 From my experiments, if the similarity is greater than 0.8, the 2 vectors can be considered similar.
-# How To Implement Long-Term Memory To ChatBots
+## How To Implement Long-Term Memory To ChatBots
 Now that you know how to get the embeddings and calculate similarity, we can explore how to implement long-term memory in chatbots using OpenAI's language models and their API.
 
 The OpenAI chat completions API uses a conversation-like request body. The HTTP `POST` payload has the following structure:
@@ -163,7 +163,7 @@ Most language models are stateless and have a maximum token limit. Hence, you ca
 First, create a class called `Exchange` with four fields: `input`, `input_embeddings`, `response`, and `response_embeddings`. Optionally, include the timestamp of the chat exchange. Then, create a list(e.g., `std::vector<Exchange> chat_history;`) to store all your chat history. After receiving every response from the language model, add your input(prompt) and its response(completion) along with their corresponding embeddings to the list. Whenever the user enters a new input, get the embeddings of the input, search for the highest similarity exchanges(x amount), and include these exchanges' texts to the system message. Remember that embeddings are only for searching the similarity—do not pass the embeddings to the language models, only the corresponding texts.
 
 For larger projects or those that require a significant amount of embeddings, consider using vector databases like [Pinecone](https://www.pinecone.io/) or [Weaviate](https://weaviate.io/) to store and retrieve your embeddings. These services offer fast embeddings searching on their end, allowing you to save on computing costs. However, they may require payment and additional API calls, which may be impractical for smaller projects. For smaller projects, you can either use JSON to store chat histories and embeddings or self-host a vector database.
-# How To Implement Q&A With Documents To ChatBots
+## How To Implement Q&A With Documents To ChatBots
 This section focuses on parsing and splitting document files for implementing Q&A with documents in chatbots. The storing and searching process is similar to the long-term memory implementation mentioned in the previous section.
 ### Understanding Tokens
 Tokens in language models represent the smallest units of meaning within a text, used by the model to process, generate, and understand language. Tokens can be single characters, words, or subwords, depending on the model's design. In natural language processing(NLP), tokenization is the process of breaking text into tokens. These tokens are then used as input for language models, enabling them to analyze syntax, semantics, and context to generate accurate and coherent responses.
@@ -188,7 +188,7 @@ To parse a large document file into smaller snippets, follow these steps:
 17. Return the final list of text chunks.
 
 If your document contains images, either remove them or convert them into texts using an image-to-text AI model. When you have all the snippets, get the embeddings for each snippet and store them somewhere. When the user enters an input, search for similar snippets through the embeddings and include the similar and relevant snippets' texts within the system message for the language model to reference.
-# Weakness Of Embeddings
+## Weakness Of Embeddings
 While embeddings are powerful, they have certain limitations. Below are some issues encountered during testing in this project:
 1. **Generality**: Embeddings AI models can be too generic. For example, if a document contains '$' everywhere but they have nothing to do with currency or money, any user input related to money will make every snippet seem similar, causing relevant snippets to be overlooked.
 2. **Emotions and Thoughts**: Embeddings mainly match similarity of texts without considering the underlying emotions or thoughts. For example, "I have a cat." and "What did I say?" have low similarity, but in actual chatting, you might want to match these two. Current embeddings can't do this.

@@ -2,9 +2,9 @@
 This project serves as a Proof of Concept(PoC) for utilizing embeddings to attain long-term memory and Q&A functionality. This wiki page guides you through the initial setup process, including configuring initial prompts, settings, and more. Additionally, it offers a concise explanation of the underlying mechanics of this program. \
 If you want to know how to load large document files, please finish the current page first, then check [this page](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Document-Q&A).
 # Table of Contents
-- [Getting Started]()
-- [Commands]()
-- [How It Works]()
+- [Getting Started](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/User-Guide#getting-started)
+- [Commands](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/User-Guide#commands)
+- [How It Works](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/User-Guide#how-it-works)
 # Getting Started
 Follow these steps to start using this program:
 1. Download the compiled binary for your operating system(OS) from the [releases](https://github.com/LagPixelLOL/ChatGPTCLIBot/releases).

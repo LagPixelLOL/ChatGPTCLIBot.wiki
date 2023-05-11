@@ -1,5 +1,8 @@
 # Overview
 `config.json` is the config file, currently you can't modify the config inside the program, you have to modify the file directly.
+# Table of Contents
+- [General Elements](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Config#general-elements)
+- [OS Specific Elements](https://github.com/LagPixelLOL/ChatGPTCLIBot/wiki/Config#os-specific-elements)
 # General Elements
 You can modify these elements' values to change the config, but don't modify the elements' names. \
 Below elements' info follow this format and are placed in alphabetically ascending order: \

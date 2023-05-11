@@ -1,4 +1,4 @@
-# Overview
+# Embeddings Overview
 In this page, we will discuss embeddings, how to implement them in any programming language, and their weaknesses. 
 ## What Are Embeddings
 Embeddings are ordered lists of numbers, also known as vectors. They possess the power to capture complex relationships between elements, making them particularly useful for various applications. Take these two sentences as an example:
@@ -197,3 +197,4 @@ While embeddings are powerful, they have certain limitations. Below are some iss
 5. **Explicitness**: Treat document-based Q&A like a refined search engine. Although it's better than traditional searching methods, it's not perfect. Specifying things explicitly is crucial. For instance, "What did Bob do in New York at Central Park?" is much more effective than a vague question like "What did Bob do?".
 
 By being aware of these limitations, you can get better results and manage your expectations when using embeddings in your projects.
+# Streaming Overview

@@ -8,7 +8,7 @@ You can modify these elements' values to change the config, but don't modify the
 Below elements' info follow this format and are placed in alphabetically ascending order: \
 `element_name` [`element type 1` | `element type 2`]
 ## `api_base_url` [`string`]
-For settings the API base url, you can set this to another base url to use a custom proxy API.
+For settings the API base url, you can set this to another base url to use a custom proxy API. \
 Example:
 ```json
 "api_base_url": "https://api.openai.com"

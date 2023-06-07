@@ -7,6 +7,12 @@
 You can modify these elements' values to change the config, but don't modify the elements' names. \
 Below elements' info follow this format and are placed in alphabetically ascending order: \
 `element_name` [`element type 1` | `element type 2`]
+## `api_base_url` [`string`]
+For settings the API base url, you can set this to another base url to use a custom proxy API.
+Example:
+```json
+"api_base_url": "https://api.openai.com"
+```
 ## `api_key` [`string` | `array of string` | `null`]
 For setting the API key, it can be a `string`, an `array of string` to set multiple API keys in case one fails, or `null` if there's no API key saved. \
 Examples:
@@ -117,7 +123,7 @@ You: Sure! "Sunshine, adventure, happiness, love."
 Me: _
 ```
 ## `temperature` [`float`]
-For setting the temperature parameter for the model, hgher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. \
+For setting the temperature parameter for the model, higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. \
 It's best to alter this or `top_p` but not both. \
 Example:
 ```json
